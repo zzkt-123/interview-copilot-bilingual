@@ -385,17 +385,21 @@ function setListeningUI(on) {
 }
 
 async function startListening() {
-  const sttProvider = ['deepgram', 'deepseek'].includes(state.settings.sttProvider)
+  const sttProvider = ['deepgram', 'deepseek', 'glm', 'minimax', 'openai'].includes(
+    state.settings.sttProvider,
+  )
     ? state.settings.sttProvider
     : 'qwen';
   const keyName = sttProvider;
   if (!state.settings.secretStatus || !state.settings.secretStatus[keyName]) {
     const label =
-      sttProvider === 'deepgram'
-        ? tr('provider.deepgram')
-        : sttProvider === 'deepseek'
-          ? tr('provider.deepseek')
-          : tr('provider.qwenFull');
+      {
+        deepgram: tr('provider.deepgram'),
+        deepseek: tr('provider.deepseek'),
+        glm: tr('provider.glm'),
+        minimax: tr('provider.minimax'),
+        openai: tr('provider.openai'),
+      }[sttProvider] || tr('provider.qwenFull');
     toast(tr('toast.missingKey', { provider: label }), true);
     openSettings();
     return;
@@ -603,28 +607,59 @@ function updateKeyStatus() {
   setStatus('qwenKeyStatus', status.qwen);
   setStatus('deepgramKeyStatus', status.deepgram);
   setStatus('deepseekKeyStatus', status.deepseek);
+  setStatus('glmKeyStatus', status.glm);
+  setStatus('minimaxKeyStatus', status.minimax);
+  setStatus('openaiKeyStatus', status.openai);
+  setStatus('anthropicKeyStatus', status.anthropic);
 
   const note = $('singleKeyNote');
   if (note) {
     const stt = $('setSttProvider') && $('setSttProvider').value;
     const provider = $('setProvider') && $('setProvider').value;
-    let key = 'keys.note.generic';
+    const sttLabel =
+      {
+        qwen: tr('provider.qwen'),
+        deepgram: tr('provider.deepgram'),
+        deepseek: tr('provider.deepseek'),
+        glm: tr('provider.glm'),
+        minimax: tr('provider.minimax'),
+        openai: tr('provider.openai'),
+      }[stt] || stt;
+    const answerLabel =
+      {
+        qwen: tr('provider.qwen'),
+        deepseek: tr('provider.deepseek'),
+        glm: tr('provider.glm'),
+        minimax: tr('provider.minimax'),
+        openai: tr('provider.openai'),
+        anthropic: tr('provider.anthropic'),
+        ollama: tr('provider.ollama'),
+      }[provider] || provider;
+    let text = '';
     if (stt === 'qwen' && provider === 'qwen') {
-      key = status.qwen ? 'keys.note.qwenQwenSaved' : 'keys.note.qwenQwen';
+      text = tr(status.qwen ? 'keys.note.qwenQwenSaved' : 'keys.note.qwenQwen');
     } else if (stt === 'deepgram' && provider === 'qwen') {
-      key = 'keys.note.qwenDeepgram';
+      text = tr('keys.note.qwenDeepgram');
     } else if (stt === 'qwen' && provider === 'deepseek') {
-      key = 'keys.note.qwenDeepseek';
+      text = tr('keys.note.qwenDeepseek');
     } else if (stt === 'deepgram' && provider === 'deepseek') {
-      key = 'keys.note.deepgramDeepseek';
+      text = tr('keys.note.deepgramDeepseek');
     } else if (stt === 'deepseek' && provider === 'deepseek') {
-      key = 'keys.note.deepseekDeepseek';
+      text = tr('keys.note.deepseekDeepseek');
     } else if (stt === 'deepseek' && provider === 'qwen') {
-      key = 'keys.note.deepseekQwen';
-    } else if (stt === 'deepseek' && provider === 'ollama') {
-      key = 'keys.note.deepseekOllama';
+      text = tr('keys.note.deepseekQwen');
+    } else if (stt === 'glm' && provider === 'glm') {
+      text = tr('keys.note.glmGlm');
+    } else if (stt === 'minimax' && provider === 'minimax') {
+      text = tr('keys.note.minimaxMinimax');
+    } else if (stt === 'openai' && provider === 'openai') {
+      text = tr('keys.note.openaiOpenai');
+    } else if (provider === 'ollama') {
+      text = tr('keys.note.ollamaListen', { stt: sttLabel });
+    } else {
+      text = tr('keys.note.two', { stt: sttLabel, provider: answerLabel });
     }
-    note.textContent = tr(key);
+    note.textContent = text;
   }
 }
 
@@ -640,6 +675,18 @@ function syncSettingsVisibility() {
   show('qwenAnswerFields', provider === 'qwen');
   show('deepseekFields', provider === 'deepseek' || stt === 'deepseek');
   show('ollamaFields', provider === 'ollama');
+  show(
+    'altProvidersSection',
+    stt === 'glm' || stt === 'minimax' || provider === 'glm' || provider === 'minimax',
+  );
+  show('glmFields', stt === 'glm' || provider === 'glm');
+  show('minimaxFields', stt === 'minimax' || provider === 'minimax');
+  show(
+    'openaiClaudeSection',
+    stt === 'openai' || provider === 'openai' || provider === 'anthropic',
+  );
+  show('openaiFields', stt === 'openai' || provider === 'openai');
+  show('anthropicFields', provider === 'anthropic');
   updateKeyStatus();
 }
 
@@ -655,12 +702,25 @@ function openSettings() {
   $('setQwenModel').value = s.qwenModel || 'qwen-plus';
   $('setDeepseekKey').value = '';
   $('setDeepseekModel').value = s.deepseekModel || 'deepseek-chat';
+  $('setGlmKey').value = '';
+  $('setGlmModel').value = s.glmModel || 'glm-5.4';
+  $('setMinimaxKey').value = '';
+  $('setMinimaxModel').value = s.minimaxModel || 'MiniMax-M4';
+  $('setOpenaiKey').value = '';
+  $('setOpenaiModel').value = s.openaiModel || 'gpt-6.3-astra';
+  $('setOpenaiAsrModel').value = s.openaiAsrModel || 'gpt-transcribe';
+  $('setAnthropicKey').value = '';
+  $('setAnthropicModel').value = s.anthropicModel || 'claude-sonnet-5-6';
   $('setOllamaURL').value = s.ollamaBaseURL || 'http://localhost:11434/v1/chat/completions';
   $('setOllamaModel').value = s.ollamaModel || 'llama3.1';
   $('setSttLang').value = s.sttLanguage || 'multi';
   $('setAnswerLang').value = s.answerLanguage || 'auto';
   $('setTheme').value = s.theme || 'midnight';
   $('setUiLanguage').value = s.uiLanguage || 'auto';
+  $('setOverlayTransparency').value =
+    s.overlayTransparency === undefined ? 65 : Number(s.overlayTransparency);
+  $('overlayTransparencyValue').textContent = `${$('setOverlayTransparency').value}%`;
+  $('setOverlayHideFromCapture').checked = s.overlayHideFromCapture !== false;
   $('setBilingual').checked = s.bilingual !== false;
   $('setAlwaysOnTop').checked = !!s.alwaysOnTop;
   $('setMaxChars').value = s.maxChars || 500;
@@ -678,6 +738,10 @@ async function saveSettings() {
     ['qwen', 'setQwenKey'],
     ['deepgram', 'setDeepgramKey'],
     ['deepseek', 'setDeepseekKey'],
+    ['glm', 'setGlmKey'],
+    ['minimax', 'setMinimaxKey'],
+    ['openai', 'setOpenaiKey'],
+    ['anthropic', 'setAnthropicKey'],
   ];
   for (const [name, id] of keyInputs) {
     const value = $(id).value.trim();
@@ -698,12 +762,19 @@ async function saveSettings() {
     provider: $('setProvider').value,
     qwenModel: $('setQwenModel').value.trim() || 'qwen-plus',
     deepseekModel: $('setDeepseekModel').value.trim() || 'deepseek-chat',
+    glmModel: $('setGlmModel').value.trim() || 'glm-5.4',
+    minimaxModel: $('setMinimaxModel').value.trim() || 'MiniMax-M4',
+    openaiModel: $('setOpenaiModel').value.trim() || 'gpt-6.3-astra',
+    openaiAsrModel: $('setOpenaiAsrModel').value.trim() || 'gpt-transcribe',
+    anthropicModel: $('setAnthropicModel').value.trim() || 'claude-sonnet-5-6',
     ollamaBaseURL: $('setOllamaURL').value.trim() || 'http://localhost:11434/v1/chat/completions',
     ollamaModel: $('setOllamaModel').value.trim() || 'llama3.1',
     sttLanguage: $('setSttLang').value,
     answerLanguage: $('setAnswerLang').value,
     uiLanguage: $('setUiLanguage').value,
     theme: $('setTheme').value,
+    overlayTransparency: parseInt($('setOverlayTransparency').value, 10),
+    overlayHideFromCapture: $('setOverlayHideFromCapture').checked,
     bilingual: $('setBilingual').checked,
     alwaysOnTop: $('setAlwaysOnTop').checked,
     maxChars: parseInt($('setMaxChars').value, 10) || 500,
@@ -879,9 +950,16 @@ function refreshTranscriptLanguage() {
 function missingKeyNames() {
   const s = state.settings || {};
   const status = s.secretStatus || {};
-  const sttKey = ['deepgram', 'deepseek'].includes(s.sttProvider) ? s.sttProvider : 'qwen';
+  const sttKey = ['deepgram', 'deepseek', 'glm', 'minimax', 'openai'].includes(s.sttProvider)
+    ? s.sttProvider
+    : 'qwen';
   const provider = s.provider || 'qwen';
-  const llmKey = provider === 'ollama' ? null : provider === 'deepseek' ? 'deepseek' : 'qwen';
+  const llmKey =
+    provider === 'ollama'
+      ? null
+      : ['qwen', 'deepseek', 'glm', 'minimax', 'openai', 'anthropic'].includes(provider)
+        ? provider
+        : 'qwen';
   const missing = [];
   if (!status[sttKey]) missing.push(sttKey);
   if (llmKey && !status[llmKey]) missing.push(llmKey);
@@ -929,6 +1007,9 @@ function bindEvents() {
   $('saveSettings').onclick = saveSettings;
   $('setSttProvider').onchange = syncSettingsVisibility;
   $('setProvider').onchange = syncSettingsVisibility;
+  $('setOverlayTransparency').oninput = (e) => {
+    $('overlayTransparencyValue').textContent = `${e.target.value}%`;
+  };
   $('clearKeys').onclick = async () => {
     if (!window.confirm(tr('confirm.clearKeys'))) return;
     await window.api.clearSecrets();

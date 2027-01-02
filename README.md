@@ -23,11 +23,16 @@ The floating overlay (`Ctrl+Shift+H` to show/hide) keeps the interviewer's trans
   - [Qwen3-ASR Realtime](https://github.com/QwenLM/Qwen3-ASR) (Alibaba Cloud Model Studio / Bailian) — recommended; supports English, Chinese and many accents.
   - [Deepgram Nova-3](https://deepgram.com/) — optional English-focused provider.
   - DeepSeek ASR — optional single-key option (segmented; DeepSeek ASR is batch-only, so text appears after each segment).
-- **Single-key mode** — Qwen3-ASR + Qwen answer generation share one Alibaba Cloud API key; DeepSeek ASR + DeepSeek answer can share one DeepSeek API key too (segmented ASR).
+  - GLM ASR (`glm-asr-2512`, Zhipu) — optional segmented ASR; same Zhipu key as GLM answers.
+  - MiniMax ASR (`asr-1.0`) — optional segmented ASR with explicit language selection; same MiniMax key as MiniMax answers.
+  - OpenAI ASR (`gpt-transcribe`) — optional segmented ASR; same OpenAI key as OpenAI answers.
+- **Single-key mode** — Qwen3-ASR + Qwen answer generation share one Alibaba Cloud API key; DeepSeek ASR + DeepSeek answer can share one DeepSeek API key; GLM ASR + GLM answers can share one Zhipu key; MiniMax ASR + MiniMax answers can share one MiniMax key; OpenAI ASR + OpenAI answers can share one OpenAI key (all except Qwen use segmented ASR).
 - **Bilingual answers** — answer in the interview language (English for English interviews) and stream a Simplified Chinese translation below it.
 - **Question translation** — English interviewer questions are translated to Chinese so you can follow the interview.
 - **Floating overlay** — a compact, always-on-top window (`Ctrl+Shift+H`) with the interviewer transcript, question, question translation, suggested answer and answer translation.
-- **Answer providers** — Qwen (Alibaba Bailian), DeepSeek, or a local Ollama endpoint.
+- **Overlay transparency** — a 0–100% transparency slider in Settings (default 65%) makes the overlay background see-through so underlying page text remains readable.
+- **Screen-share privacy** — optional OS content protection (`BrowserWindow.setContentProtection`) hides the overlay from most screen sharing and recording tools. On Windows 10 2004+ the overlay is removed from capture; on older Windows it may appear as a black rectangle. Applied after the overlay is shown so Windows DWM picks it up.
+- **Answer providers** — Qwen (Alibaba Bailian), DeepSeek, GLM (Zhipu), MiniMax, OpenAI, Claude (Anthropic), or a local Ollama endpoint. GLM defaults to `glm-5.4`, MiniMax to `MiniMax-M4`, OpenAI to `gpt-6.3-astra`, and Claude to `claude-sonnet-5-6`; all model names are editable in Settings. Claude is answer-only (no ASR).
 - **Portable API-key security**
   - Keys are encrypted with the operating system secure storage (Electron `safeStorage`: Windows DPAPI / macOS Keychain).
   - Keys are used only in the Electron main process; the UI never receives or displays saved keys.
@@ -39,14 +44,14 @@ The floating overlay (`Ctrl+Shift+H` to show/hide) keeps the interviewer's trans
 - **Auto-answer / hotkey** — press `Ctrl+A` (configurable), or enable auto-answer to generate after the interviewer pauses.
 - **Always-on-top window** (optional, off by default).
 - **Theme switcher** — Midnight Aurora (blue, default), Obsidian Glass (warm dark), Graphite Minimal (dark), or the original light theme. The overlay follows the selected theme.
-- **Rounded UI font** — LXGW 975 Yuan SC (OFL), a rounded Chinese/Latin typeface.
+- **Fonts** — main UI: LXGW 975 Yuan SC (OFL, rounded Chinese/Latin); floating overlay: system UI font (Segoe UI / Microsoft YaHei) for maximum legibility, with brighter colours, heavier weights, larger text and a stronger text shadow over transparent panels.
 - **Windows / macOS / Linux** — primary tested platform: Windows 10/11.
 
 ## Download (Windows)
 
 A Windows installer is available in [Releases](https://github.com/zzkt-123/interview-copilot-bilingual/releases):
 
-- [v0.3.0 Windows installer](https://github.com/zzkt-123/interview-copilot-bilingual/releases/download/v0.3.0/InterviewCopilotBilingual-0.3.0-win-x64.exe)
+- [v0.4.0 Windows installer](https://github.com/zzkt-123/interview-copilot-bilingual/releases/download/v0.4.0/InterviewCopilotBilingual-0.4.0-win-x64.exe)
 
 The installer is not code-signed; Windows SmartScreen may show a warning. If you prefer to run from source, follow the instructions below.
 
@@ -55,7 +60,8 @@ The installer is not code-signed; Windows SmartScreen may show a warning. If you
 - Node.js 18+ (tested with Node 24)
 - An API key:
   - **Recommended**: one Alibaba Cloud Model Studio (Bailian) API key for Qwen3-ASR + Qwen answers.
-  - Optional: DeepSeek API key for DeepSeek answers; Deepgram API key for Deepgram ASR.
+  - Optional: DeepSeek API key for DeepSeek answers; Deepgram API key for Deepgram ASR; Zhipu GLM key for GLM ASR/answers; MiniMax key for MiniMax ASR/answers; OpenAI key for OpenAI ASR/answers; Anthropic key for Claude answers.
+  - MiniMax ASR requires a funded MiniMax account; GLM/MiniMax/OpenAI/DeepSeek ASR are segmented (not word-by-word). Claude has no ASR.
 
 ## Quick start (from source)
 
@@ -85,13 +91,18 @@ On Windows, after `npm install` you can also double-click `start-app.bat` in the
 
 1. Start the app and open **Settings** (gear icon).
 2. Choose **Speech-to-text provider**:
-   - **Qwen3-ASR · Alibaba Bailian** (recommended), or
-   - **Deepgram Nova-3**.
+   - **Qwen3-ASR · Alibaba Bailian** (recommended),
+   - **Deepgram Nova-3**,
+   - **DeepSeek ASR**, **GLM ASR**, **MiniMax ASR**, or **OpenAI ASR** (segmented).
 3. Choose **Answer provider**:
    - **Qwen · Alibaba Bailian** — uses the same Qwen key as ASR (single-key mode).
    - **DeepSeek** — needs a separate DeepSeek key unless you also select DeepSeek ASR.
+   - **GLM · Zhipu** — defaults to the `glm-5.4` thinking model; shares a key with GLM ASR.
+   - **MiniMax** — defaults to the `MiniMax-M4` thinking model; shares a key with MiniMax ASR.
+   - **OpenAI · GPT** — defaults to `gpt-6.3-astra`; shares a key with OpenAI ASR.
+   - **Claude · Anthropic** — defaults to `claude-sonnet-5-6`; answers only (no speech recognition).
    - **Ollama** — local, no key.
-   - If you select **DeepSeek ASR**, the same DeepSeek key can also be used for DeepSeek answers (single-key mode), but transcription is segmented rather than word-by-word.
+   - DeepSeek/GLM/MiniMax/OpenAI ASR share a key with their matching answer provider (single-key mode), but transcription is segmented rather than word-by-word.
 4. Paste the key(s) and click **Save**. The key inputs stay empty after saving; a badge shows `已保存（加密）` / `Saved (encrypted)`.
 5. Region defaults to China (Beijing). Leave **Workspace ID** empty unless you specifically use a workspace-specific endpoint; the legacy DashScope endpoint works with the API key shown in the Bailian console. If you use a workspace-specific endpoint, paste its Workspace ID.
 
@@ -132,9 +143,10 @@ See [SECURITY.md](SECURITY.md) for details.
 
 - **Cloud ASR is required in v0.1.** A local ASR provider (Qwen3-ASR 0.6B) is planned; the STT layer is already provider-based so it can be added without rewriting the UI.
 - The Windows system-audio capture depends on Chromium's loopback support; virtual audio devices remain a fallback.
-- **DeepSeek ASR is segmented, not streaming.** Audio is split by local silence detection (or a maximum segment length) and uploaded as complete WAV segments. Text appears after each segment, so it is slower than Qwen3-ASR/Deepgram and cannot show word-by-word interim results.
+- **DeepSeek, GLM and MiniMax ASR are segmented, not streaming.** Audio is split by local silence detection (or a maximum segment length) and uploaded as complete WAV segments. Text appears after each segment, so they are slower than Qwen3-ASR/Deepgram and cannot show word-by-word interim results. GLM ASR supports segments up to 30 seconds; MiniMax ASR supports up to 500 seconds and an explicit language header.
 - Accuracy for strong accents/dialects and noisy rooms depends on the ASR provider and audio quality. Qwen3-ASR and Deepgram are selected for strong English/Chinese performance, but test with your own recordings.
-- The compact, screen-share-invisible overlay is **not** included. The app intentionally does not hide itself from screen sharing.
+- **Screen-share invisibility is best-effort, not a guarantee.** `setContentProtection` hides the overlay from most screen capture pipelines on Windows 10 2004+ and macOS, but hardware capture cards, cameras, remote-desktop capture, or some game-capture modes may still see it. It must be applied after the overlay is visible; on older Windows it may show as a black rectangle. Turn the setting off if you need the overlay to appear in a recorded demo.
+- **OpenAI and Claude were not live-tested in this build** because no API keys were available at implementation time; request/response handling is covered by mocked tests. Model names (`gpt-6.3-astra`, `gpt-transcribe`, `claude-sonnet-5-6`) are editable if your account uses different IDs.
 - No macOS/Linux installers are built by default in this release; source runs on all platforms.
 
 ## Development
@@ -172,7 +184,9 @@ npm start
 
 - 推荐只填一个阿里云百炼 API Key：Qwen3-ASR 负责听，Qwen 模型负责回答。
 - 如果回答想用 DeepSeek，或者语音识别想用 Deepgram，就需要再填第二个 Key。
-- 语音识别也可以选 DeepSeek ASR：它和 DeepSeek 回答可以共用一个 DeepSeek Key，但 DeepSeek ASR 是分段识别，说完一段才出文字，不是逐字流式。
+- 语音识别也可以选 DeepSeek ASR、GLM ASR、MiniMax ASR 或 OpenAI ASR：它们都可以和本家回答服务共用一个 Key，但都是分段识别，说完一段才出文字，不是逐字流式。
+- GLM / MiniMax / OpenAI / Claude 的回答默认使用思考/推理模型（`glm-5.4` / `MiniMax-M4` / `gpt-6.3-astra` / `claude-sonnet-5-6`），同一个 Key 可以调用本家多个模型；模型名可在设置里修改。
+- Claude 只能做回答，不支持语音识别；如果回答用 Claude，语音仍需另外选一个 ASR 服务商。
 - 在设置里填入 Key 后点保存，输入框会清空，并显示「已保存（加密）」。
 - Key 用操作系统安全存储加密（Windows 上是 DPAPI），只存在主进程里，界面拿不到已保存的 Key。
 
@@ -191,7 +205,9 @@ npm start
 
 - 真实面试中未经对方知情使用实时答题，可能违反公司政策、协议或当地法律；本项目定位为面试练习、模拟面试、复盘和无障碍辅助。
 - v0.1 需要联网使用云端识别；本地语音识别会后续加入。
-- 不包含“屏幕共享不可见”功能。
+- 悬浮窗“屏幕共享/录屏不可见”是尽力而为：Windows 10 2004+ 和 macOS 上对大多数屏幕共享/录屏有效，但采集卡、摄像头、远程桌面或某些游戏捕获方式可能仍能看到；旧版 Windows 可能显示为黑块。设置里可关闭。
+- 悬浮窗透明度可在设置里调节（默认 65%），越高越透明；截图和录屏时如果开启“屏幕共享隐藏”，悬浮窗不会出现在画面里。
+- OpenAI / Claude 目前只做了模拟测试，还没有真实 Key 实测；模型名可在设置里按账号可用型号修改。
 - API Key 请自行保管；如果曾经发在聊天/截图里，建议测试完成后去服务商后台重新生成。
 
 详细许可和第三方声明见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

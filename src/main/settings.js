@@ -9,10 +9,15 @@ const DEFAULTS = {
   provider: 'qwen',
   qwenModel: 'qwen-plus',
   deepseekModel: 'deepseek-chat',
+  glmModel: 'glm-5.4',
+  minimaxModel: 'MiniMax-M4',
+  openaiModel: 'gpt-6.3-astra',
+  openaiAsrModel: 'gpt-transcribe',
+  anthropicModel: 'claude-sonnet-5-6',
   ollamaBaseURL: 'http://localhost:11434/v1/chat/completions',
   ollamaModel: 'llama3.1',
 
-  // Speech-to-text provider: qwen (Alibaba Bailian) / deepgram
+  // Speech-to-text provider: qwen / deepgram / deepseek / glm / minimax
   sttProvider: 'qwen',
   qwenAsrModel: 'qwen3-asr-flash-realtime',
   qwenRegion: 'cn-beijing',
@@ -47,6 +52,12 @@ const DEFAULTS = {
 
   // UI theme: midnight / obsidian / graphite / light
   theme: 'midnight',
+
+  // Overlay background transparency: 0 = opaque, 100 = most transparent
+  overlayTransparency: 65,
+
+  // Hide the overlay from screen sharing / screen recording (OS content protection)
+  overlayHideFromCapture: true,
 
   // Interview background and answering style
   interviewProfile: '',

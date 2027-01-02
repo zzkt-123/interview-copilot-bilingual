@@ -394,6 +394,15 @@
                 <option value="deepseek" data-i18n="settings.stt.deepseek">
                   DeepSeek ASR (segmented, auto language)
                 </option>
+                <option value="glm" data-i18n="settings.stt.glm">
+                  GLM ASR · Zhipu (segmented, auto language)
+                </option>
+                <option value="minimax" data-i18n="settings.stt.minimax">
+                  MiniMax ASR (segmented, explicit language)
+                </option>
+                <option value="openai" data-i18n="settings.stt.openai">
+                  OpenAI ASR (segmented, auto language)
+                </option>
               </select>
             </label>
 
@@ -473,6 +482,18 @@
                 <option value="ollama" data-i18n="settings.answer.ollama">
                   Ollama (local, no key)
                 </option>
+                <option value="glm" data-i18n="settings.answer.glm">
+                  GLM · Zhipu (thinking model; can share the GLM ASR key)
+                </option>
+                <option value="minimax" data-i18n="settings.answer.minimax">
+                  MiniMax (M4 thinking model; can share the MiniMax ASR key)
+                </option>
+                <option value="openai" data-i18n="settings.answer.openai">
+                  OpenAI · GPT (reasoning model)
+                </option>
+                <option value="anthropic" data-i18n="settings.answer.anthropic">
+                  Claude · Anthropic (thinking model, answers only)
+                </option>
               </select>
             </label>
             <div id="qwenAnswerFields">
@@ -515,6 +536,119 @@
                   <input type="text" id="setOllamaModel" placeholder="llama3.1" />
                 </label>
               </div>
+            </div>
+          </div>
+
+          <div class="setting-section hidden" id="altProvidersSection">
+            <h3 class="section-title" data-i18n="settings.section.alt">
+              GLM / MiniMax (speech + thinking models)
+            </h3>
+            <div id="glmFields" class="hidden">
+              <label class="setting">
+                <span
+                  ><span data-i18n="settings.glmKey">Zhipu GLM API Key</span>
+                  <span class="key-status" id="glmKeyStatus">未保存</span></span
+                >
+                <input
+                  type="password"
+                  id="setGlmKey"
+                  placeholder="粘贴 API Key（留空则保留已保存的 Key）"
+                  data-i18n-placeholder="settings.apiKeyPlaceholder"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="setting">
+                <span data-i18n="settings.glmModel">GLM answer model (thinking)</span>
+                <input type="text" id="setGlmModel" placeholder="glm-5.4" />
+              </label>
+              <p class="note" data-i18n="settings.glmNote">
+                The same Zhipu key works for GLM ASR and GLM answers. The default glm-5.4 is a
+                thinking model; you can change it to a faster model such as GLM-5.3-Flash.
+              </p>
+            </div>
+            <div id="minimaxFields" class="hidden">
+              <label class="setting">
+                <span
+                  ><span data-i18n="settings.minimaxKey">MiniMax API Key</span>
+                  <span class="key-status" id="minimaxKeyStatus">未保存</span></span
+                >
+                <input
+                  type="password"
+                  id="setMinimaxKey"
+                  placeholder="粘贴 API Key（留空则保留已保存的 Key）"
+                  data-i18n-placeholder="settings.apiKeyPlaceholder"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="setting">
+                <span data-i18n="settings.minimaxModel">MiniMax answer model (thinking)</span>
+                <input type="text" id="setMinimaxModel" placeholder="MiniMax-M4" />
+              </label>
+              <p class="note" data-i18n="settings.minimaxNote">
+                The same MiniMax key works for MiniMax ASR and MiniMax answers. The default
+                MiniMax-M4 is a thinking model; you can change it to MiniMax-M4-Highspeed and so on.
+                MiniMax ASR requires a funded account.
+              </p>
+            </div>
+          </div>
+
+          <div class="setting-section hidden" id="openaiClaudeSection">
+            <h3 class="section-title" data-i18n="settings.section.openaiClaude">
+              OpenAI / Claude (answers + OpenAI speech)
+            </h3>
+            <div id="openaiFields" class="hidden">
+              <label class="setting">
+                <span
+                  ><span data-i18n="settings.openaiKey">OpenAI API Key</span>
+                  <span class="key-status" id="openaiKeyStatus">未保存</span></span
+                >
+                <input
+                  type="password"
+                  id="setOpenaiKey"
+                  placeholder="粘贴 API Key（留空则保留已保存的 Key）"
+                  data-i18n-placeholder="settings.apiKeyPlaceholder"
+                  autocomplete="off"
+                />
+              </label>
+              <div class="setting-row">
+                <label class="setting">
+                  <span data-i18n="settings.openaiModel">OpenAI answer model</span>
+                  <input type="text" id="setOpenaiModel" placeholder="gpt-6.3-astra" />
+                </label>
+                <label class="setting">
+                  <span data-i18n="settings.openaiAsrModel">OpenAI ASR model</span>
+                  <input type="text" id="setOpenaiAsrModel" placeholder="gpt-transcribe" />
+                </label>
+              </div>
+              <p class="note" data-i18n="settings.openaiNote">
+                The same OpenAI key works for OpenAI ASR and OpenAI answers. The default
+                gpt-6.3-astra is a reasoning model and the ASR default is gpt-transcribe; both model
+                names are editable for your account.
+              </p>
+            </div>
+            <div id="anthropicFields" class="hidden">
+              <label class="setting">
+                <span
+                  ><span data-i18n="settings.anthropicKey">Claude API Key</span>
+                  <span class="key-status" id="anthropicKeyStatus">未保存</span></span
+                >
+                <input
+                  type="password"
+                  id="setAnthropicKey"
+                  placeholder="粘贴 API Key（留空则保留已保存的 Key）"
+                  data-i18n-placeholder="settings.apiKeyPlaceholder"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="setting">
+                <span data-i18n="settings.anthropicModel">Claude answer model</span>
+                <input type="text" id="setAnthropicModel" placeholder="claude-sonnet-5-6" />
+              </label>
+              <p class="note" data-i18n="settings.anthropicNote">
+                Claude is answers-only and does not provide speech recognition; speech still needs
+                Qwen / DeepSeek / GLM / MiniMax / OpenAI. The default claude-sonnet-5-6 is a
+                thinking model; you can edit the model for your account.
+              </p>
             </div>
           </div>
 
@@ -593,6 +727,36 @@
                 <input type="text" id="setHotkey" placeholder="Control+A" />
               </label>
             </div>
+          </div>
+
+          <div class="setting-section">
+            <h3 class="section-title" data-i18n="settings.section.overlay">
+              Overlay &amp; privacy
+            </h3>
+            <label class="setting">
+              <span data-i18n="settings.overlayTransparency">Overlay transparency</span>
+              <div class="range-row">
+                <input type="range" id="setOverlayTransparency" min="0" max="100" step="5" />
+                <span id="overlayTransparencyValue">65%</span>
+              </div>
+            </label>
+            <p class="note" data-i18n="settings.overlayTransparencyHint">
+              Higher = more transparent; underlying content shows through
+            </p>
+            <label class="setting checkbox-setting">
+              <span
+                ><input type="checkbox" id="setOverlayHideFromCapture" />
+                <span data-i18n="settings.overlayHideFromCapture"
+                  >Hide overlay from screen sharing / recording</span
+                ></span
+              >
+            </label>
+            <p class="note" data-i18n="settings.overlayHideNote">
+              Enables OS content protection (Windows 10 2004+ / macOS). The overlay disappears from
+              most screen sharing and recording tools; hardware capture cards, cameras, or some
+              game-capture modes may still see it. Turn this off if you want the overlay to appear
+              in a shared screen.
+            </p>
           </div>
 
           <div class="setting-section">

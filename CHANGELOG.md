@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.4.0] — 2027-01-02
+
+### Added
+
+- GLM ASR (`glm-asr-2512`) and MiniMax ASR (`asr-1.0`) as segmented speech providers.
+- GLM (Zhipu) answers, defaulting to the `glm-5.4` thinking model.
+- MiniMax answers, defaulting to the `MiniMax-M4` thinking model (temperature omitted, as required by M4).
+- Shared GLM / MiniMax key section in Settings; one key can cover ASR + answers for each vendor.
+- MiniMax language header mapping (`en-US` → `en`, `zh` → `zh`, auto → omit).
+- OpenAI answers (`gpt-6.3-astra` default) and OpenAI ASR (`gpt-transcribe`, segmented).
+- Claude (Anthropic) answers via the OpenAI-compatible endpoint (`claude-sonnet-5-6` default); answer-only (no ASR).
+- Overlay transparency slider (0–100%, default 65%) with see-through background and no backdrop blur.
+- Overlay screen-share / recording privacy toggle using OS content protection; applied after the overlay is shown so Windows DWM picks it up.
+- Overlay readability pass: restored the original system UI font, brighter primary/muted colours, heavier answer text (600), larger sizes (14px transcript / 15px question+answer), stronger text shadow; removed background blur so underlying page text stays crisp.
+- README overlay screenshot updated to the new transparent overlay.
+
+### Notes
+
+- GLM, MiniMax and OpenAI ASR/answers were live-tested with real keys.
+- OpenAI answer and Claude answer were implemented and tested with mocked request/response streams; no OpenAI/Claude API keys were available for a live test at release time.
+
 ## [0.3.0] — 2026-12-26
 
 ### Added

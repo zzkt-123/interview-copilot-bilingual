@@ -1,33 +1,15 @@
-@font-face {
-  font-family: '975 Yuan';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/LXGW975YuanSC-400W.woff2') format('woff2');
-}
-@font-face {
-  font-family: '975 Yuan';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('fonts/LXGW975YuanSC-500W.woff2') format('woff2');
-}
-@font-face {
-  font-family: '975 Yuan';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('fonts/LXGW975YuanSC-700W.woff2') format('woff2');
-}
-
 :root,
 html[data-theme='midnight'] {
-  --ov-bg: rgba(8, 16, 32, 0.94);
-  --ov-panel: rgba(19, 32, 68, 0.55);
+  --ov-alpha: 0.505;
+  --ov-panel-alpha: 0.36;
+  --ov-bg: rgba(8, 16, 32, var(--ov-alpha));
+  --ov-panel: rgba(19, 32, 68, var(--ov-panel-alpha));
   --ov-border: rgba(110, 168, 255, 0.22);
-  --ov-text: #e8edfb;
-  --ov-muted: #8e9cc4;
-  --ov-accent: #6ea8ff;
+  --ov-text: #ffffff;
+  --ov-muted: #c8d4f0;
+  --ov-accent: #9cc8ff;
+  --ov-answer: #ffffff;
+  --ov-translation: #ede6d8;
   --ov-green: #7ad19a;
   --ov-danger: #ff7b7b;
   --ov-topbar: rgba(255, 255, 255, 0.035);
@@ -38,12 +20,14 @@ html[data-theme='midnight'] {
 }
 
 html[data-theme='obsidian'] {
-  --ov-bg: rgba(13, 16, 22, 0.94);
-  --ov-panel: rgba(24, 32, 44, 0.6);
+  --ov-bg: rgba(13, 16, 22, var(--ov-alpha));
+  --ov-panel: rgba(24, 32, 44, var(--ov-panel-alpha));
   --ov-border: rgba(255, 255, 255, 0.1);
-  --ov-text: #ece9e2;
-  --ov-muted: #8e97a8;
-  --ov-accent: #e08a4b;
+  --ov-text: #ffffff;
+  --ov-muted: #d2ccc0;
+  --ov-accent: #f0a56a;
+  --ov-answer: #fffaf2;
+  --ov-translation: #ebe3d5;
   --ov-green: #7ad19a;
   --ov-danger: #ff8a7a;
   --ov-topbar: rgba(255, 255, 255, 0.035);
@@ -54,12 +38,14 @@ html[data-theme='obsidian'] {
 }
 
 html[data-theme='graphite'] {
-  --ov-bg: rgba(20, 21, 24, 0.94);
-  --ov-panel: rgba(32, 34, 39, 0.6);
+  --ov-bg: rgba(20, 21, 24, var(--ov-alpha));
+  --ov-panel: rgba(32, 34, 39, var(--ov-panel-alpha));
   --ov-border: rgba(255, 255, 255, 0.1);
-  --ov-text: #ece9e3;
-  --ov-muted: #8e929a;
-  --ov-accent: #d6a36f;
+  --ov-text: #ffffff;
+  --ov-muted: #d0d0d0;
+  --ov-accent: #e8b98a;
+  --ov-answer: #fffaf2;
+  --ov-translation: #e6e0d6;
   --ov-green: #7ad19a;
   --ov-danger: #ff8a7a;
   --ov-topbar: rgba(255, 255, 255, 0.035);
@@ -70,12 +56,14 @@ html[data-theme='graphite'] {
 }
 
 html[data-theme='light'] {
-  --ov-bg: rgba(255, 255, 255, 0.96);
-  --ov-panel: rgba(244, 240, 234, 0.9);
+  --ov-bg: rgba(255, 255, 255, var(--ov-alpha));
+  --ov-panel: rgba(244, 240, 234, var(--ov-panel-alpha));
   --ov-border: rgba(44, 39, 34, 0.12);
-  --ov-text: #2c2722;
-  --ov-muted: #a39a8e;
-  --ov-accent: #c15a37;
+  --ov-text: #17130f;
+  --ov-muted: #51483e;
+  --ov-accent: #a4471f;
+  --ov-answer: #17130f;
+  --ov-translation: #3d3429;
   --ov-green: #2fb673;
   --ov-danger: #d9534f;
   --ov-topbar: rgba(44, 39, 34, 0.035);
@@ -96,7 +84,6 @@ body {
   background: transparent;
   color: var(--ov-text);
   font-family:
-    '975 Yuan',
     system-ui,
     -apple-system,
     'Segoe UI',
@@ -119,7 +106,18 @@ body {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 16px 50px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(14px);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 1),
+    0 0 2px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme='light'] .ov-shell {
+  text-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.95),
+    0 0 4px rgba(255, 255, 255, 0.85);
 }
 
 .ov-topbar {
@@ -155,7 +153,7 @@ body {
 
 .ov-status {
   color: var(--ov-muted);
-  font-size: 11px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 
@@ -191,7 +189,7 @@ body {
   color: var(--ov-text);
   border-radius: 8px;
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -258,13 +256,14 @@ body {
 }
 
 .ov-panel-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .ov-panel-sub {
   color: var(--ov-muted);
-  font-size: 10.5px;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .ov-transcript {
@@ -275,13 +274,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.58;
 }
 
 .ov-empty {
   color: var(--ov-muted);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .ov-line {
@@ -326,8 +325,8 @@ body {
 
 .ov-label {
   color: var(--ov-muted);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -336,12 +335,17 @@ body {
 .ov-answer {
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: 1.55;
-  font-size: 13px;
+  line-height: 1.62;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ov-question {
+  color: var(--ov-text);
 }
 
 .ov-answer {
-  color: #fff7ea;
+  color: var(--ov-answer);
 }
 
 .ov-translation {
@@ -353,9 +357,10 @@ body {
 .ov-translation-text {
   white-space: pre-wrap;
   word-break: break-word;
-  line-height: 1.55;
-  color: #d8d2c6;
-  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--ov-translation);
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
 .ov-footer {
@@ -366,7 +371,7 @@ body {
   padding: 7px 14px;
   border-top: 1px solid var(--ov-border);
   color: var(--ov-muted);
-  font-size: 10px;
+  font-size: 10.5px;
   -webkit-app-region: drag;
 }
 

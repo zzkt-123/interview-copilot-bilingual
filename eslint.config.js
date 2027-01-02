@@ -32,6 +32,7 @@ const webApis = {
   WebSocket: 'readonly',
   Blob: 'readonly',
   FormData: 'readonly',
+  Response: 'readonly',
   console: 'readonly',
 };
 

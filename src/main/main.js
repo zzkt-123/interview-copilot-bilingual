@@ -36,7 +36,15 @@ let mainListening = false;
 function publicSettings() {
   return {
     ...currentSettings,
-    secretStatus: secrets.status(['qwen', 'deepseek', 'deepgram']),
+    secretStatus: secrets.status([
+      'qwen',
+      'deepseek',
+      'deepgram',
+      'glm',
+      'minimax',
+      'openai',
+      'anthropic',
+    ]),
     secretsAvailable: secrets.canEncrypt(),
   };
 }
@@ -77,6 +85,9 @@ function resolveProvider(s) {
     apiKey: p.secret ? secrets.get(p.secret) : '',
     baseURL,
     models,
+    omitTemperature: !!p.omitTemperature,
+    maxTokensField: p.maxTokensField || 'max_tokens',
+    extraHeaders: p.extraHeaders || {},
     streamFn: openaiCompat.generateAnswerStream,
   };
 }
@@ -92,6 +103,15 @@ const sttManager = new SttManager((event) => broadcast('stt-event', event));
 function applyAlwaysOnTop() {
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.setAlwaysOnTop(!!currentSettings.alwaysOnTop);
+  }
+}
+
+function applyOverlayProtection() {
+  if (!overlayWindow || overlayWindow.isDestroyed()) return;
+  try {
+    overlayWindow.setContentProtection(!!currentSettings.overlayHideFromCapture);
+  } catch (e) {
+    console.error('设置悬浮窗内容保护失败:', e);
   }
 }
 
@@ -248,6 +268,8 @@ function createOverlayWindow() {
     overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   }
   overlayWindow.loadFile(path.join(__dirname, '..', 'renderer', 'overlay.html'));
+  overlayWindow.webContents.once('did-finish-load', () => applyOverlayProtection());
+  overlayWindow.on('show', () => applyOverlayProtection());
   overlayWindow.on('closed', () => {
     overlayWindow = null;
   });
@@ -259,6 +281,10 @@ function showOverlay() {
   if (win.isMinimized()) win.restore();
   win.showInactive();
   win.setAlwaysOnTop(true, 'screen-saver');
+  // Windows applies content protection on the next DWM composition and can
+  // ignore calls made before the window is actually visible.
+  applyOverlayProtection();
+  setTimeout(applyOverlayProtection, 250);
 }
 
 function hideOverlay() {
@@ -318,6 +344,7 @@ ipcMain.handle('save-settings', (_e, partial) => {
   currentSettings = settingsStore.save(partial || {});
   registerHotkey();
   applyAlwaysOnTop();
+  applyOverlayProtection();
   const view = publicSettings();
   broadcast('settings-changed', view);
   return view;
@@ -350,7 +377,15 @@ ipcMain.on('listening-state', (_e, listening) => {
 
 ipcMain.handle('get-listening-state', () => mainListening);
 
-const ALLOWED_SECRETS = new Set(['qwen', 'deepseek', 'deepgram']);
+const ALLOWED_SECRETS = new Set([
+  'qwen',
+  'deepseek',
+  'deepgram',
+  'glm',
+  'minimax',
+  'openai',
+  'anthropic',
+]);
 
 ipcMain.handle('save-secret', (_e, payload) => {
   const name = payload && payload.name;
@@ -435,28 +470,35 @@ ipcMain.handle('stt-start', (_e, payload) => {
   if (role !== 'interviewer' && role !== 'interviewee') {
     return { ok: false, error: 'Unknown STT role' };
   }
-  const provider =
-    currentSettings.sttProvider === 'deepgram'
-      ? 'deepgram'
-      : currentSettings.sttProvider === 'deepseek'
-        ? 'deepseek'
-        : 'qwen';
+  const provider = ['deepgram', 'deepseek', 'glm', 'minimax', 'openai'].includes(
+    currentSettings.sttProvider,
+  )
+    ? currentSettings.sttProvider
+    : 'qwen';
   const keyName = provider;
   const apiKey = secrets.get(keyName);
   if (!apiKey) {
-    const label =
-      provider === 'deepgram'
-        ? 'Deepgram'
-        : provider === 'deepseek'
-          ? 'DeepSeek'
-          : 'Qwen（阿里云百炼）';
+    const labels = {
+      deepgram: 'Deepgram',
+      deepseek: 'DeepSeek',
+      glm: 'GLM（智谱）',
+      minimax: 'MiniMax',
+      openai: 'OpenAI',
+      qwen: 'Qwen（阿里云百炼）',
+    };
     return {
       ok: false,
-      error: `未配置 ${label} API Key，请在设置中填写。`,
+      error: `未配置 ${labels[provider] || provider} API Key，请在设置中填写。`,
     };
   }
 
   try {
+    const sttModel =
+      provider === 'qwen'
+        ? currentSettings.qwenAsrModel || 'qwen3-asr-flash-realtime'
+        : provider === 'openai'
+          ? currentSettings.openaiAsrModel || 'gpt-transcribe'
+          : '';
     sttManager.start(role, {
       provider,
       apiKey,
@@ -464,7 +506,7 @@ ipcMain.handle('stt-start', (_e, payload) => {
       sampleRate: 16000,
       region: currentSettings.qwenRegion || 'cn-beijing',
       workspaceId: currentSettings.qwenWorkspaceId || '',
-      model: currentSettings.qwenAsrModel || 'qwen3-asr-flash-realtime',
+      model: sttModel,
     });
     return { ok: true };
   } catch (e) {
@@ -556,6 +598,9 @@ ipcMain.on('generate-answer', async (_e, { reqId, question, transcript }) => {
     baseURL: prov.baseURL,
     models: prov.models,
     thinkingBudget: 0,
+    omitTemperature: prov.omitTemperature,
+    maxTokensField: prov.maxTokensField,
+    extraHeaders: prov.extraHeaders,
     signal: controller.signal,
   };
 

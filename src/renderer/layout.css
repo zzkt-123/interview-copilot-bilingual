@@ -347,6 +347,25 @@
   word-break: break-word;
 }
 
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-row input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.range-row #overlayTransparencyValue {
+  min-width: 42px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
 .context-drawer .doc-list li {
   padding: 8px 0;
   font-size: 12px;

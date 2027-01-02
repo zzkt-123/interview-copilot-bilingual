@@ -26,6 +26,13 @@ const state = {
   answerZh: '',
 };
 
+function applyOverlayTransparency(value) {
+  const raw = value === undefined || value === null ? 65 : Number(value);
+  const t = Math.max(0, Math.min(100, Number.isFinite(raw) ? raw : 65)) / 100;
+  document.documentElement.style.setProperty('--ov-alpha', (0.96 - t * 0.7).toFixed(3));
+  document.documentElement.style.setProperty('--ov-panel-alpha', (0.68 - t * 0.49).toFixed(3));
+}
+
 function setStatus(text, kind) {
   $('ovStatus').textContent = text;
   const dot = $('ovStatusDot');
@@ -202,6 +209,7 @@ function bindEvents() {
     $('ovAuto').checked = !!next.autoAnswer;
     updateProviderLabel(next);
     applyTheme(next.theme || 'midnight');
+    applyOverlayTransparency(next.overlayTransparency);
     renderTranscript();
     renderQuestion();
     renderAnswer();
@@ -212,13 +220,22 @@ function bindEvents() {
 function updateProviderLabel(s) {
   if (!s) return;
   const stt =
-    s.sttProvider === 'deepgram'
-      ? 'Deepgram'
-      : s.sttProvider === 'deepseek'
-        ? 'DeepSeek ASR'
-        : 'Qwen3-ASR';
+    {
+      deepgram: 'Deepgram',
+      deepseek: 'DeepSeek ASR',
+      glm: 'GLM ASR',
+      minimax: 'MiniMax ASR',
+      openai: 'OpenAI ASR',
+    }[s.sttProvider] || 'Qwen3-ASR';
   const answer =
-    s.provider === 'deepseek' ? 'DeepSeek' : s.provider === 'ollama' ? 'Ollama' : 'Qwen';
+    {
+      deepseek: 'DeepSeek',
+      ollama: 'Ollama',
+      glm: 'GLM',
+      minimax: 'MiniMax',
+      openai: 'OpenAI',
+      anthropic: 'Claude',
+    }[s.provider] || 'Qwen';
   $('ovProvider').textContent = `${stt} · ${answer}`;
 }
 
@@ -228,6 +245,7 @@ async function init() {
   window.I18N.setLanguage(state.settings.uiLanguage || 'auto');
   window.I18N.apply(document);
   applyTheme(state.settings.theme || 'midnight');
+  applyOverlayTransparency(state.settings.overlayTransparency);
   state.listening = await window.api.getListeningState();
   $('ovAuto').checked = !!state.settings.autoAnswer;
   updateProviderLabel(state.settings);

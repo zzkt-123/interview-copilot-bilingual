@@ -28,12 +28,15 @@ async function generateAnswerStream({
   userText,
   maxOutputTokens = 2048,
   temperature = 0.6,
+  omitTemperature = false,
+  maxTokensField = 'max_tokens',
+  extraHeaders = {},
   signal,
   onStart,
   onChunk,
 }) {
   const endpoint = baseURL || DEFAULT_ENDPOINT;
-  const headers = { 'Content-Type': 'application/json' };
+  const headers = { 'Content-Type': 'application/json', ...extraHeaders };
   if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
 
   const body = {
@@ -43,9 +46,9 @@ async function generateAnswerStream({
       { role: 'user', content: userText },
     ],
     stream: true,
-    max_tokens: maxOutputTokens,
-    temperature,
+    [maxTokensField]: maxOutputTokens,
   };
+  if (!omitTemperature) body.temperature = temperature;
 
   const res = await fetch(endpoint, {
     method: 'POST',

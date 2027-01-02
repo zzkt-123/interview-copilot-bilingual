@@ -3,6 +3,18 @@
 const { QwenAsrStream } = require('./qwenAsr');
 const { DeepgramAsrStream } = require('./deepgramAsr');
 const { DeepSeekAsrStream } = require('./deepseekAsr');
+const { GlmAsrStream } = require('./glmAsr');
+const { MinimaxAsrStream } = require('./minimaxAsr');
+const { OpenAiAsrStream } = require('./openaiAsr');
+
+const PROVIDER_CLASSES = {
+  qwen: QwenAsrStream,
+  deepgram: DeepgramAsrStream,
+  deepseek: DeepSeekAsrStream,
+  glm: GlmAsrStream,
+  minimax: MinimaxAsrStream,
+  openai: OpenAiAsrStream,
+};
 
 const ROLES = new Set(['interviewer', 'interviewee']);
 
@@ -16,12 +28,7 @@ class SttManager {
     if (!ROLES.has(role)) throw new Error('Unknown STT role');
     this.stop(role);
 
-    const Provider =
-      options.provider === 'deepgram'
-        ? DeepgramAsrStream
-        : options.provider === 'deepseek'
-          ? DeepSeekAsrStream
-          : QwenAsrStream;
+    const Provider = PROVIDER_CLASSES[options.provider] || QwenAsrStream;
     const session = new Provider({
       ...options,
       onTranscript: (result) => {
