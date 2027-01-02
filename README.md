@@ -6,6 +6,8 @@ It listens to the conversation (your microphone + the interviewer's system audio
 
 > **Use it for interview practice, mock interviews, self-review and accessibility.** Using real-time answer generation in a live interview without the other party's knowledge may violate company policies, agreements, academic-integrity rules or local law. You are responsible for how you use it.
 
+> **Unofficial independent project.** Interview Copilot Bilingual is not affiliated with, sponsored by, or endorsed by [ericwang915/interview-copilot](https://github.com/ericwang915/interview-copilot), Microsoft, or any other company. "Copilot" in the name is descriptive only. The project is a derivative of the MIT-licensed upstream and preserves its copyright and license notices.
+
 ![Screenshot](assets/screenshot.png)
 
 > The screenshots show the Chinese UI. Switch between **中文 / English / Auto** under **Settings → UI language**; the overlay follows the same setting.
@@ -51,7 +53,7 @@ The floating overlay (`Ctrl+Shift+H` to show/hide) keeps the interviewer's trans
 
 A Windows installer is available in [Releases](https://github.com/zzkt-123/interview-copilot-bilingual/releases):
 
-- [v0.4.0 Windows installer](https://github.com/zzkt-123/interview-copilot-bilingual/releases/download/v0.4.0/InterviewCopilotBilingual-0.4.0-win-x64.exe)
+- [v0.4.1 Windows installer](https://github.com/zzkt-123/interview-copilot-bilingual/releases/download/v0.4.1/InterviewCopilotBilingual-0.4.1-win-x64.exe)
 
 The installer is not code-signed; Windows SmartScreen may show a warning. If you prefer to run from source, follow the instructions below.
 
@@ -161,7 +163,7 @@ npm run dist:win  # Windows installer via electron-builder
 
 MIT — see [LICENSE](LICENSE).
 
-This project is based on [ericwang915/interview-copilot](https://github.com/ericwang915/interview-copilot) (MIT, Copyright (c) 2026 ericwang915). The upstream license text and attribution are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This project is based on [ericwang915/interview-copilot](https://github.com/ericwang915/interview-copilot) (MIT, Copyright (c) 2026 ericwang915). The upstream license text and attribution are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and **both `LICENSE` and `THIRD_PARTY_NOTICES.md` are bundled inside the installer**. They are also readable in the app under **Settings → About & third-party licenses**.
 
 UI font: **LXGW 975 Yuan SC** by lxgw, licensed under the SIL Open Font License 1.1 — <https://github.com/lxgw/975Yuan>.
 

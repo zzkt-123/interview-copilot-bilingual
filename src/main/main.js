@@ -1,5 +1,6 @@
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 const {
   app,
@@ -337,6 +338,22 @@ function registerHotkey() {
 }
 
 // ---------- IPC ----------
+
+ipcMain.handle('get-legal-notices', () => {
+  const root = app.getAppPath();
+  const read = (rel) => {
+    try {
+      return fs.readFileSync(path.join(root, rel), 'utf8');
+    } catch (_e) {
+      return '';
+    }
+  };
+  return {
+    license: read('LICENSE'),
+    thirdParty: read('THIRD_PARTY_NOTICES.md'),
+    fontLicense: read(path.join('src', 'renderer', 'fonts', 'OFL.txt')),
+  };
+});
 
 ipcMain.handle('get-settings', () => publicSettings());
 

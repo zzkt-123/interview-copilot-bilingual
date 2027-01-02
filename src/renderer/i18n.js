@@ -218,6 +218,20 @@
       'settings.overlayHideFromCapture': '屏幕共享 / 录屏时隐藏悬浮窗',
       'settings.overlayHideNote':
         '启用系统内容保护（Windows 10 2004+ / macOS）。大多数屏幕共享和录屏工具中悬浮窗会消失；硬件采集卡、摄像头或某些游戏捕获方式可能仍能看到。关闭后悬浮窗会正常出现在共享画面中。',
+      'settings.section.about': '关于',
+      'settings.aboutNote':
+        '非官方独立项目，与上游作者 ericwang915/interview-copilot、Microsoft 或任何其他公司均无隶属、合作或背书关系。MIT 许可与原始版权声明已随安装包附带，可在“关于与第三方许可”中查看。',
+      'settings.openAbout': '关于与第三方许可',
+      'about.title': '关于与第三方许可',
+      'about.close': '关闭',
+      'about.unofficial':
+        'Interview Copilot Bilingual 是一个非官方、独立的开源项目，与 ericwang915/interview-copilot 的作者、Microsoft 或任何其他公司均无隶属、合作或背书关系。',
+      'about.basedOn':
+        '本项目基于 ericwang915/interview-copilot（MIT）二次开发，保留原始版权与许可声明；界面、功能和后续改动由本项目维护者负责。',
+      'about.license': '项目许可证（MIT）',
+      'about.thirdParty': '第三方声明',
+      'about.fontLicense': '字体许可（SIL OFL 1.1）',
+      'about.loadError': '许可文本读取失败。',
       'settings.section.context': '上下文',
       'settings.jd': '职位描述（JD）——回答会针对该岗位定制（保存后持久化）',
       'settings.jdPlaceholder': '粘贴职位描述，或点击上传 JD 文件…',
@@ -513,6 +527,20 @@
       'settings.overlayHideFromCapture': 'Hide overlay from screen sharing / recording',
       'settings.overlayHideNote':
         'Enables OS content protection (Windows 10 2004+ / macOS). The overlay disappears from most screen sharing and recording tools; hardware capture cards, cameras, or some game-capture modes may still see it. Turn this off if you want the overlay to appear in a shared screen.',
+      'settings.section.about': 'About',
+      'settings.aboutNote':
+        'Unofficial independent project. Not affiliated with, sponsored by, or endorsed by ericwang915/interview-copilot, Microsoft, or any other company. The MIT license and original copyright notices are bundled with the installer and available under About & third-party licenses.',
+      'settings.openAbout': 'About & third-party licenses',
+      'about.title': 'About & third-party licenses',
+      'about.close': 'Close',
+      'about.unofficial':
+        'Interview Copilot Bilingual is an unofficial, independent open-source project. It is not affiliated with, sponsored by, or endorsed by the author of ericwang915/interview-copilot, Microsoft, or any other company.',
+      'about.basedOn':
+        "This project is a derivative of ericwang915/interview-copilot (MIT). Original copyright and license notices are preserved; the UI, features, and later changes are maintained by this project's authors.",
+      'about.license': 'Project license (MIT)',
+      'about.thirdParty': 'Third-party notices',
+      'about.fontLicense': 'Font license (SIL OFL 1.1)',
+      'about.loadError': 'Could not load license texts.',
       'settings.section.context': 'Context',
       'settings.jd': 'Job description (JD) — answers are tailored to this role (saved & persisted)',
       'settings.jdPlaceholder': 'Paste the job description here, or click Upload JD file…',

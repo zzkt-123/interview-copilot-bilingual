@@ -1,5 +1,9 @@
 # Third-Party Notices
 
+**Unofficial project.** Interview Copilot Bilingual is an independent project and is not affiliated with, sponsored by, or endorsed by ericwang915/interview-copilot, Microsoft, or any other company. "Copilot" in the project name is descriptive only.
+
+The `LICENSE` and `THIRD_PARTY_NOTICES.md` files are bundled in the installer and shown in the app under **Settings → About & third-party licenses**.
+
 This project is based on the MIT-licensed project:
 
 - **interview-copilot** by ericwang915

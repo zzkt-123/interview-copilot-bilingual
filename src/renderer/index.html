@@ -793,6 +793,21 @@
             </label>
           </div>
 
+          <div class="setting-section">
+            <h3 class="section-title" data-i18n="settings.section.about">About</h3>
+            <p class="note" data-i18n="settings.aboutNote">
+              Unofficial independent project. Not affiliated with, sponsored by, or endorsed by
+              ericwang915/interview-copilot, Microsoft, or any other company. The MIT license and
+              original copyright notices are bundled with the installer and available under About
+              &amp; third-party licenses.
+            </p>
+            <div class="doc-actions">
+              <button id="openAbout" class="btn tiny" data-i18n="settings.openAbout">
+                About &amp; third-party licenses
+              </button>
+            </div>
+          </div>
+
           <p class="note" data-i18n="settings.securityNote">
             API keys are encrypted with your operating system's secure storage (Windows DPAPI /
             macOS Keychain) and are only used by the main process. They are never written into the
@@ -952,6 +967,45 @@
           <button id="savePaste" class="btn primary" data-i18n="paste.add">
             Add to Knowledge Base
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- About / licenses modal -->
+    <div id="aboutModal" class="modal hidden">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h2 data-i18n="about.title">About &amp; third-party licenses</h2>
+          <button id="closeAbout" class="link-btn" title="Close" data-i18n-title="about.close">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="note" data-i18n="about.unofficial">
+            Interview Copilot Bilingual is an unofficial, independent open-source project. It is not
+            affiliated with, sponsored by, or endorsed by the author of
+            ericwang915/interview-copilot, Microsoft, or any other company.
+          </p>
+          <p class="note" data-i18n="about.basedOn">
+            This project is a derivative of ericwang915/interview-copilot (MIT). Original copyright
+            and license notices are preserved; the UI, features, and later changes are maintained by
+            this project's authors.
+          </p>
+          <div class="about-section">
+            <h3 class="section-title" data-i18n="about.license">Project license (MIT)</h3>
+            <pre id="aboutLicense" class="license-text"></pre>
+          </div>
+          <div class="about-section">
+            <h3 class="section-title" data-i18n="about.thirdParty">Third-party notices</h3>
+            <pre id="aboutThirdParty" class="license-text"></pre>
+          </div>
+          <div class="about-section">
+            <h3 class="section-title" data-i18n="about.fontLicense">Font license (SIL OFL 1.1)</h3>
+            <pre id="aboutFontLicense" class="license-text"></pre>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="closeAboutFoot" class="btn primary" data-i18n="about.close">Close</button>
         </div>
       </div>
     </div>

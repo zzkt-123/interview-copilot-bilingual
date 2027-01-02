@@ -34,6 +34,9 @@ contextBridge.exposeInMainWorld('api', {
   removeQA: (id) => ipcRenderer.invoke('remove-qa', id),
   clearQA: () => ipcRenderer.invoke('clear-qa'),
 
+  // About / legal notices
+  getLegalNotices: () => ipcRenderer.invoke('get-legal-notices'),
+
   // Permissions
   ensureMicPermission: () => ipcRenderer.invoke('ensure-mic-permission'),
   getScreenPermission: () => ipcRenderer.invoke('get-screen-permission'),

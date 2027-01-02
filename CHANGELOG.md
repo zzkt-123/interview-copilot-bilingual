@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1] — 2027-01-03
+
+### Changed
+
+- Added "unofficial project / not affiliated with, sponsored by, or endorsed by ericwang915/interview-copilot, Microsoft, or any other company" statements to the README, `THIRD_PARTY_NOTICES.md`, and Settings.
+- Bundled `LICENSE` and `THIRD_PARTY_NOTICES.md` inside the Windows installer.
+- Added **Settings → About & third-party licenses** with the project MIT license, third-party notices, and the LXGW 975 Yuan font OFL text.
+- No functional changes.
+
 ## [0.4.0] — 2027-01-02
 
 ### Added

@@ -925,6 +925,24 @@ function setContextDrawer(open) {
   if (open) refreshContextSummary();
 }
 
+async function openAbout() {
+  $('aboutModal').classList.remove('hidden');
+  try {
+    const notices = await window.api.getLegalNotices();
+    $('aboutLicense').textContent = (notices && notices.license) || tr('about.loadError');
+    $('aboutThirdParty').textContent = (notices && notices.thirdParty) || tr('about.loadError');
+    $('aboutFontLicense').textContent = (notices && notices.fontLicense) || tr('about.loadError');
+  } catch (_e) {
+    $('aboutLicense').textContent = tr('about.loadError');
+    $('aboutThirdParty').textContent = '';
+    $('aboutFontLicense').textContent = '';
+  }
+}
+
+function closeAbout() {
+  $('aboutModal').classList.add('hidden');
+}
+
 function refreshTranscriptLanguage() {
   document.querySelectorAll('#transcript .msg').forEach((msg) => {
     const who = msg.querySelector('.who');
@@ -1005,6 +1023,9 @@ function bindEvents() {
   $('settingsBtn').onclick = openSettings;
   $('closeSettings').onclick = () => $('settingsModal').classList.add('hidden');
   $('saveSettings').onclick = saveSettings;
+  $('openAbout').onclick = openAbout;
+  $('closeAbout').onclick = closeAbout;
+  $('closeAboutFoot').onclick = closeAbout;
   $('setSttProvider').onchange = syncSettingsVisibility;
   $('setProvider').onchange = syncSettingsVisibility;
   $('setOverlayTransparency').oninput = (e) => {
